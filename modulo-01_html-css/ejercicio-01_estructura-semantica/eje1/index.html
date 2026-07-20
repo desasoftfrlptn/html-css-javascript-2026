@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="stylos.css" />
+  </head>
+  <body>
+    <header id="encabezado">
+      <!--El header contiene todos los el contenido  -->
+      <figure>
+        <img
+          src="assets/logo.jpg"
+          alt="imagen de gato, si no sale la imagen del gato.  "
+          style="width: 100px"
+        />
+        <figcaption>Mi gato miau miau</figcaption>
+      </figure>
+
+      <h1>Mi titulo</h1>
+
+      <nav>
+        <ul>
+          <li><a href="#encabezado">Inicio</a></li>
+          <li><a href="#cuerpo">Sobre mi pagina</a></li>
+          <li><a href="#reff">Referencias</a></li>
+          <li><a href="#pieDePagina">Contactos</a></li>
+        </ul>
+      </nav>
+    </header>
+    <aside></aside>
+
+    <main id="cuerpo">
+      <article>
+        <!-- HEADER INTERNO: Metadatos y cabecera exclusiva del artículo -->
+        <header>
+          <h1>Introducción a HTML</h1>
+
+          <p>
+            Publicado el: <time datetime="2026-07-19">19 de Julio de 2026</time>
+            <br />
+            Por: <span class="autor">Carlos Mendoza</span>
+            <br />
+            Categoría: <span class="categoria">Desarrollo Web</span>
+          </p>
+        </header>
+
+        <!-- SECCIÓN 1 -->
+        <section id="introduccion">
+          <h2>1. Introducción a las nuevas propiedades</h2>
+          <p>En esta sección se explican los conceptos iniciales de diseño.</p>
+        </section>
+
+        <!-- SECCIÓN 2 -->
+        <section id="subgrid">
+          <h2>2. Dominando CSS Subgrid</h2>
+          <p>
+            Aquí aprenderás a alinear cuadrículas de componentes hijos con la
+            rejilla principal.
+          </p>
+        </section>
+
+        <!-- SECCIÓN 3 -->
+        <section id="rendimiento">
+          <h2>3. Optimización y Rendimiento</h2>
+          <p>
+            Consejos clave para reducir el peso de tus archivos de estilos y
+            mejorar la velocidad.
+          </p>
+        </section>
+      </article>
+    </main>
+    <aside id="reff">
+      <h3>Enlaces de interés</h3>
+      <p>
+        Si te gustó este artículo, te recomendamos leer nuestra guía sobre HTML5
+        Semántico y accesibilidad web.
+      </p>
+      <ul>
+        <li>
+          <a
+            href="https://developer.mozilla.org/es/docs/Web/HTML/Reference/Elements"
+            target="_blank"
+            >Documentación oficial de MDN</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties"
+            target="_blank"
+            >Herramientas de validación de CSS</a
+          >
+        </li>
+      </ul>
+    </aside>
+    <footer id="pieDePagina">
+      <h3>Contactos</h3>
+      <p>Relleno..................................................</p>
+    </footer>
+  </body>
+  <!-- TP-CHECK: 1.1 | Veliz-Condori-Ruben | entendí que las etiquetas semánticas sirven para [Organizar la estructura de manera que sea facil de entender que representa cada etiqueta y no adivinar si se tienen una estructura donde se usa solo la etiqueta <div>] -->
+</html>

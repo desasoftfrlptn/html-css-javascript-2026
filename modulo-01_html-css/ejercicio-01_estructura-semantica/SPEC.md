@@ -11,7 +11,7 @@
 
 Trabajás en una pequeña agencia de diseño. Tu primer tarea es construir la estructura HTML de un artículo de blog sobre tecnología. El diseñador te entregó el wireframe y te pidió que uses HTML semántico correcto, no una sopa de `<div>`.
 
-> **¿Qué es HTML semántico?** Es usar las etiquetas HTML que describen el *significado* del contenido, no solo su apariencia. Por ejemplo: `<article>` en lugar de `<div class="article">`.
+> **¿Qué es HTML semántico?** Es usar las etiquetas HTML que describen el _significado_ del contenido, no solo su apariencia. Por ejemplo: `<article>` en lugar de `<div class="article">`.
 
 ---
 
@@ -50,6 +50,7 @@ Trabajás en una pequeña agencia de diseño. Tu primer tarea es construir la es
 ## Temática del artículo
 
 Elegí **una** de las siguientes opciones para el contenido de tu artículo:
+
 - "El impacto de la IA en el desarrollo de software"
 - "Por qué el open source cambió la industria tech"
 - "Historia y evolución de la World Wide Web"

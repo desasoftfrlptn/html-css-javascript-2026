@@ -1,15 +1,16 @@
 # 📚 TP Individual — Desarrollo Frontend Web
+
 ### Catedra Desarrollo de Software Turno Noche
 
 ---
 
 ## 👤 Estudiante
 
-| Campo | Dato |
-|-------|------|
-| **Nombre y Apellido** | |
-| **Legajo** | |
-| **Correo electrónico** | |
+| Campo                  | Dato                |
+| ---------------------- | ------------------- |
+| **Nombre y Apellido**  | Veliz Condori Ruben |
+| **Legajo**             | 34716               |
+| **Correo electrónico** | vecon047@gmail.com  |
 
 ---
 
@@ -24,6 +25,7 @@ Este repositorio es tu **Trabajo Práctico Individual (TPI)** de la materia. Con
 ## 🚀 Cómo empezar
 
 ### 1. Hacé un fork de este repositorio
+
 ```bash
 # En GitHub: click en el botón "Fork" (arriba a la derecha)
 # Luego cloná TU fork (no el original):
@@ -32,15 +34,18 @@ cd tp-frontend
 ```
 
 ### 2. Creá tu rama de trabajo
+
 ```bash
 git checkout -b tp/APELLIDO-NOMBRE
 # Ejemplo: git checkout -b tp/garcia-maria
 ```
 
 ### 3. Completá los ejercicios
+
 Cada ejercicio tiene su propia carpeta con un archivo `SPEC.md` que describe los requerimientos en formato estándar.
 
 ### 4. Entregá con un Pull Request
+
 Al terminar cada módulo, abrí un **Pull Request** hacia el repositorio original con el template provisto.
 
 ---
@@ -88,27 +93,27 @@ tp-frontend/
 
 ### Módulo 1 — HTML & CSS
 
-| # | Ejercicio | Nivel | Puntos |
-|---|-----------|-------|--------|
-| 1.1 | Estructura Semántica | 🟢 Novato | 5 |
-| 1.2 | Formularios Accesibles | 🟢 Novato | 5 |
-| 1.3 | Layout con Flexbox | 🟡 Intermedio | 10 |
-| 1.4 | Layout con CSS Grid | 🟡 Intermedio | 10 |
-| 1.5 | Diseño Responsive | 🟡 Intermedio | 10 |
-| 1.6 | CSS Custom Properties | 🔴 Avanzado | 15 |
-| 1.7 | Animaciones CSS | 🔴 Avanzado | 15 |
+| #   | Ejercicio              | Nivel         | Puntos |
+| --- | ---------------------- | ------------- | ------ |
+| 1.1 | Estructura Semántica   | 🟢 Novato     | 5      |
+| 1.2 | Formularios Accesibles | 🟢 Novato     | 5      |
+| 1.3 | Layout con Flexbox     | 🟡 Intermedio | 10     |
+| 1.4 | Layout con CSS Grid    | 🟡 Intermedio | 10     |
+| 1.5 | Diseño Responsive      | 🟡 Intermedio | 10     |
+| 1.6 | CSS Custom Properties  | 🔴 Avanzado   | 15     |
+| 1.7 | Animaciones CSS        | 🔴 Avanzado   | 15     |
 
 ### Módulo 2 — HTML, CSS & JavaScript
 
-| # | Ejercicio | Nivel | Puntos |
-|---|-----------|-------|--------|
-| 2.1 | Manipulación del DOM | 🟢 Novato | 5 |
-| 2.2 | Eventos y Delegación | 🟢 Novato | 5 |
-| 2.3 | Formulario Dinámico | 🟡 Intermedio | 10 |
-| 2.4 | Fetch API y Async/Await | 🟡 Intermedio | 10 |
-| 2.5 | Local Storage y Estado | 🟡 Intermedio | 10 |
-| 2.6 | Módulos ES6 y Patrones | 🔴 Avanzado | 15 |
-| 2.7 | Web Components | ⚫ Experto | 20 |
+| #   | Ejercicio               | Nivel         | Puntos |
+| --- | ----------------------- | ------------- | ------ |
+| 2.1 | Manipulación del DOM    | 🟢 Novato     | 5      |
+| 2.2 | Eventos y Delegación    | 🟢 Novato     | 5      |
+| 2.3 | Formulario Dinámico     | 🟡 Intermedio | 10     |
+| 2.4 | Fetch API y Async/Await | 🟡 Intermedio | 10     |
+| 2.5 | Local Storage y Estado  | 🟡 Intermedio | 10     |
+| 2.6 | Módulos ES6 y Patrones  | 🔴 Avanzado   | 15     |
+| 2.7 | Web Components          | ⚫ Experto    | 20     |
 
 **Total: 145 puntos**
 
@@ -119,6 +124,7 @@ tp-frontend/
 Este TP **permite y reconoce** el uso de herramientas de IA generativa (ChatGPT, Claude, Copilot, etc.) como parte del proceso de aprendizaje. Sin embargo, **el uso de IA sin comprensión es trampa**.
 
 Cada ejercicio tiene un archivo `REFLEXION.md` obligatorio donde debés:
+
 1. Explicar con tus palabras qué hace tu solución
 2. Responder preguntas conceptuales específicas
 3. Documentar qué hiciste con/sin ayuda de IA
@@ -132,13 +138,13 @@ Leé `CODIGO_DE_HONOR.md` antes de comenzar.
 
 ## 🗓️ Fechas importantes
 
-| Hito | Fecha |
-|------|-------|
-| Fork del repositorio | Semana 1 |
-| Entrega Módulo 1 (PR) | Semana 5 |
-| Defensa parcial Módulo 1 | Semana 6 |
-| Entrega Módulo 2 (PR) | Semana 10 |
-| Defensa final | Semana 11 |
+| Hito                     | Fecha     |
+| ------------------------ | --------- |
+| Fork del repositorio     | Semana 1  |
+| Entrega Módulo 1 (PR)    | Semana 5  |
+| Defensa parcial Módulo 1 | Semana 6  |
+| Entrega Módulo 2 (PR)    | Semana 10 |
+| Defensa final            | Semana 11 |
 
 ---
 
@@ -150,4 +156,4 @@ Leé `CODIGO_DE_HONOR.md` antes de comenzar.
 
 ---
 
-*Catedra Desarrollo de Software Turno Noche · v2.0*
+_Catedra Desarrollo de Software Turno Noche · v2.0_
