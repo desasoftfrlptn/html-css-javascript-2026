@@ -1,0 +1,268 @@
+:root {
+  --color-primario: #c2410c;
+  --color-primario-oscuro: #7c2d12;
+  --color-fondo: #fff7ed;
+  --color-superficie: #ffffff;
+  --color-texto: #292524;
+  --color-texto-suave: #57534e;
+  --color-completada: #78716c;
+  --color-borde: #e7d8c9;
+  --color-error: #b91c1c;
+  --radio: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: var(--color-superficie);
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(124, 45, 18, 0.12);
+}
+
+.app__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.app__titulo {
+  margin: 0;
+  color: var(--color-primario-oscuro);
+}
+
+.app__contador {
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  font-weight: 700;
+  color: var(--color-primario-oscuro);
+  background-color: var(--color-fondo);
+  border-radius: 999px;
+}
+
+.nueva-tarea {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nueva-tarea__input,
+.tarea__editor {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.nueva-tarea__input:focus,
+.tarea__editor:focus {
+  outline: 3px solid var(--color-primario);
+  outline-offset: 1px;
+}
+
+.boton {
+  padding: 0.7rem 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-superficie);
+  background-color: var(--color-primario);
+  border: none;
+  border-radius: var(--radio);
+  cursor: pointer;
+}
+
+.boton:hover {
+  background-color: var(--color-primario-oscuro);
+}
+
+.boton:focus-visible,
+.filtros__boton:focus-visible,
+.tarea__eliminar:focus-visible {
+  outline: 3px solid var(--color-texto);
+  outline-offset: 2px;
+}
+
+.mensaje-error {
+  min-height: 1.5em;
+  margin: 0.4rem 0 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+.shake {
+  border-color: var(--color-error);
+  animation: shake 400ms ease;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+.filtros {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filtros__boton {
+  flex: 1;
+  padding: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-primario-oscuro);
+  background-color: transparent;
+  border: 2px solid var(--color-borde);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.filtros__boton:hover {
+  border-color: var(--color-primario);
+}
+
+.filtros__boton.activo {
+  color: var(--color-superficie);
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarea {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  animation: entrar 250ms ease-out;
+}
+
+.tarea.hidden {
+  display: none;
+}
+
+.tarea__check {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--color-primario);
+  cursor: pointer;
+}
+
+.tarea__texto {
+  flex: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tarea.completada .tarea__texto {
+  color: var(--color-completada);
+  text-decoration: line-through;
+}
+
+.tarea__eliminar {
+  width: 2rem;
+  height: 2rem;
+  font: inherit;
+  color: var(--color-texto-suave);
+  background-color: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.tarea__eliminar:hover {
+  color: var(--color-superficie);
+  background-color: var(--color-error);
+}
+
+.tarea.saliendo {
+  pointer-events: none;
+  animation: salir 350ms ease-in forwards;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes salir {
+  to {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+.ayuda {
+  margin: 1.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+kbd {
+  padding: 0.1rem 0.35rem;
+  font-family: inherit;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarea,
+  .shake {
+    animation: none;
+  }
+
+  .tarea.saliendo {
+    animation: salir 150ms linear forwards;
+  }
+}

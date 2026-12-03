@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel UI — Librería de Web Components</title>
+  <meta name="description" content="Showroom de los componentes ui-button, ui-modal, ui-toast y ui-data-table.">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="contenedor">
+      <h1 class="header__titulo">Pixel UI</h1>
+      <p class="header__subtitulo">Librería de Web Components sin dependencias. Funciona en HTML puro, React o Vue.</p>
+      <nav aria-label="Componentes">
+        <ul class="indice">
+          <li><a href="#boton">ui-button</a></li>
+          <li><a href="#modal">ui-modal</a></li>
+          <li><a href="#toast">ui-toast</a></li>
+          <li><a href="#tabla">ui-data-table</a></li>
+          <li><a href="#instalacion">Instalación</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="componente" id="boton" aria-labelledby="boton-titulo">
+      <h2 id="boton-titulo"><code>&lt;ui-button&gt;</code></h2>
+      <p>Botón con variantes, tamaños, estado deshabilitado y de carga. Cada click dispara <code>ui-button-click</code> en el <code>document</code>.</p>
+
+      <div class="demo">
+        <h3 class="demo__titulo">Variantes</h3>
+        <div class="fila">
+          <ui-button variant="primary">Primary</ui-button>
+          <ui-button variant="secondary">Secondary</ui-button>
+          <ui-button variant="danger">Danger</ui-button>
+          <ui-button variant="ghost">Ghost</ui-button>
+        </div>
+        <h3 class="demo__titulo">Tamaños</h3>
+        <div class="fila">
+          <ui-button size="sm">Small</ui-button>
+          <ui-button size="md">Medium</ui-button>
+          <ui-button size="lg">Large</ui-button>
+        </div>
+        <h3 class="demo__titulo">Estados</h3>
+        <div class="fila">
+          <ui-button variant="danger" disabled>Eliminar</ui-button>
+          <ui-button loading>Procesando...</ui-button>
+          <ui-button variant="secondary" id="boton-simular-carga">Simular carga (2 s)</ui-button>
+        </div>
+        <p class="registro" aria-live="polite">Último evento: <output id="registro-boton">ninguno</output></p>
+      </div>
+
+      <div class="codigo">
+        <button class="codigo__copiar" type="button">Copiar</button>
+        <pre><code>&lt;ui-button variant="primary" size="lg"&gt;Guardar cambios&lt;/ui-button&gt;
+&lt;ui-button variant="danger" disabled&gt;Eliminar&lt;/ui-button&gt;
+&lt;ui-button loading&gt;Procesando...&lt;/ui-button&gt;
+
+&lt;script type="module"&gt;
+  import './components/ui-button.js';
+  document.addEventListener('ui-button-click', (e) =&gt; {
+    console.log('Click en', e.detail.texto);
+  });
+&lt;/script&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="componente" id="modal" aria-labelledby="modal-titulo">
+      <h2 id="modal-titulo"><code>&lt;ui-modal&gt;</code></h2>
+      <p>Modal con overlay, tres tamaños, foco atrapado y cierre con <kbd>Escape</kbd>, con el botón ✕ o haciendo click afuera. Al cerrarse dispara <code>ui-modal-close</code>.</p>
+
+      <div class="demo">
+        <div class="fila">
+          <ui-button data-abrir="modal-confirmar">Abrir modal (md)</ui-button>
+          <ui-button variant="secondary" data-abrir="modal-chico">Modal sm</ui-button>
+          <ui-button variant="secondary" data-abrir="modal-grande">Modal lg</ui-button>
+          <ui-button variant="ghost" data-abrir="modal-bloqueado">Sin botón de cierre</ui-button>
+        </div>
+        <p class="registro" aria-live="polite">Último cierre: <output id="registro-modal">ninguno</output></p>
+      </div>
+
+      <ui-modal id="modal-confirmar" title="Confirmar acción">
+        <p>¿Estás seguro de que querés continuar?</p>
+        <div slot="footer">
+          <ui-button variant="ghost" data-cerrar="modal-confirmar">Cancelar</ui-button>
+          <ui-button variant="danger" data-cerrar="modal-confirmar" data-toast="Acción confirmada">Confirmar</ui-button>
+        </div>
+      </ui-modal>
+
+      <ui-modal id="modal-chico" title="Modal chico" size="sm">
+        <p>Ideal para mensajes cortos.</p>
+        <label class="campo">Tu nombre <input type="text" name="nombre"></label>
+      </ui-modal>
+
+      <ui-modal id="modal-grande" title="Términos y condiciones" size="lg">
+        <p>Este modal grande sirve para contenido extenso. Probá navegar con <kbd>Tab</kbd>: el foco nunca sale del modal.</p>
+        <label class="campo">Email <input type="email" name="email"></label>
+        <label class="campo-check"><input type="checkbox" name="acepto"> Acepto los términos</label>
+        <div slot="footer">
+          <ui-button variant="ghost" data-cerrar="modal-grande">Cerrar</ui-button>
+          <ui-button data-cerrar="modal-grande" data-toast="Términos aceptados">Aceptar</ui-button>
+        </div>
+      </ui-modal>
+
+      <ui-modal id="modal-bloqueado" title="Acción obligatoria" closeable="false" size="sm">
+        <p>Este modal no se cierra con Escape ni haciendo click afuera. Tenés que elegir una opción.</p>
+        <div slot="footer">
+          <ui-button data-cerrar="modal-bloqueado">Entendido</ui-button>
+        </div>
+      </ui-modal>
+
+      <div class="codigo">
+        <button class="codigo__copiar" type="button">Copiar</button>
+        <pre><code>&lt;ui-modal title="Confirmar acción" open&gt;
+  &lt;p&gt;¿Estás seguro de que querés continuar?&lt;/p&gt;
+  &lt;div slot="footer"&gt;
+    &lt;ui-button variant="ghost"&gt;Cancelar&lt;/ui-button&gt;
+    &lt;ui-button variant="danger"&gt;Confirmar&lt;/ui-button&gt;
+  &lt;/div&gt;
+&lt;/ui-modal&gt;
+
+&lt;script type="module"&gt;
+  import './components/ui-modal.js';
+  const modal = document.querySelector('ui-modal');
+  modal.addEventListener('ui-modal-close', (e) =&gt; console.log(e.detail.motivo));
+  modal.show();
+&lt;/script&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="componente" id="toast" aria-labelledby="toast-titulo">
+      <h2 id="toast-titulo"><code>&lt;ui-toast&gt;</code></h2>
+      <p>Notificaciones que se apilan en una esquina, con barra de progreso y cierre manual. Se usan desde JavaScript con <code>UIToast.show()</code>.</p>
+
+      <div class="demo">
+        <div class="fila fila--controles">
+          <label class="campo">Posición
+            <select id="toast-posicion">
+              <option value="top-right">top-right</option>
+              <option value="top-left">top-left</option>
+              <option value="bottom-right">bottom-right</option>
+              <option value="bottom-left">bottom-left</option>
+            </select>
+          </label>
+          <label class="campo">Duración (ms, 0 = no se cierra solo)
+            <input type="number" id="toast-duracion" min="0" max="20000" step="500" value="3000">
+          </label>
+        </div>
+        <div class="fila">
+          <ui-button data-toast-tipo="success">Success</ui-button>
+          <ui-button variant="danger" data-toast-tipo="error">Error</ui-button>
+          <ui-button variant="secondary" data-toast-tipo="warning">Warning</ui-button>
+          <ui-button variant="ghost" data-toast-tipo="info">Info</ui-button>
+        </div>
+      </div>
+
+      <div class="codigo">
+        <button class="codigo__copiar" type="button">Copiar</button>
+        <pre><code>import { UIToast } from './components/ui-toast.js';
+
+UIToast.show({ message: 'Guardado', type: 'success', duration: 3000 });
+UIToast.show({ message: 'Error al conectar', type: 'error', duration: 0 });
+UIToast.show({ message: 'Abajo a la izquierda', type: 'info', position: 'bottom-left' });</code></pre>
+      </div>
+    </section>
+
+    <section class="componente" id="tabla" aria-labelledby="tabla-titulo">
+      <h2 id="tabla-titulo"><code>&lt;ui-data-table&gt;</code></h2>
+      <p>Tabla semántica que se alimenta con <code>setData()</code>. Con el atributo <code>sortable</code> se ordena al hacer click en los encabezados y dispara <code>ui-table-sort</code>.</p>
+
+      <div class="demo">
+        <div class="fila">
+          <ui-button size="sm" id="tabla-cargar">Cargar datos</ui-button>
+          <ui-button size="sm" variant="secondary" id="tabla-agregar">Agregar fila</ui-button>
+          <ui-button size="sm" variant="ghost" id="tabla-vaciar">Vaciar</ui-button>
+        </div>
+        <ui-data-table id="tabla-demo" columns='[{"key":"nombre","label":"Nombre"},{"key":"email","label":"Email"},{"key":"rol","label":"Rol"},{"key":"edad","label":"Edad"}]' sortable>
+          <p slot="empty">No hay resultados para mostrar</p>
+        </ui-data-table>
+        <p class="registro" aria-live="polite">Último orden: <output id="registro-tabla">ninguno</output></p>
+
+        <h3 class="demo__titulo">Sin <code>sortable</code> y sin datos</h3>
+        <ui-data-table columns='[{"key":"producto","label":"Producto"},{"key":"precio","label":"Precio"}]'>
+          <p slot="empty">Todavía no cargaste productos.</p>
+        </ui-data-table>
+      </div>
+
+      <div class="codigo">
+        <button class="codigo__copiar" type="button">Copiar</button>
+        <pre><code>&lt;ui-data-table
+  columns='[{"key":"nombre","label":"Nombre"},{"key":"email","label":"Email"}]'
+  sortable
+&gt;
+  &lt;p slot="empty"&gt;No hay resultados para mostrar&lt;/p&gt;
+&lt;/ui-data-table&gt;
+
+&lt;script type="module"&gt;
+  import './components/ui-data-table.js';
+  const tabla = document.querySelector('ui-data-table');
+  tabla.setData([
+    { nombre: 'Ana García', email: 'ana@email.com' },
+    { nombre: 'Juan Pérez', email: 'juan@email.com' },
+  ]);
+  tabla.addEventListener('ui-table-sort', (e) =&gt; console.log(e.detail));
+&lt;/script&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="componente" id="instalacion" aria-labelledby="instalacion-titulo">
+      <h2 id="instalacion-titulo">Instalación</h2>
+      <p>Importá la librería completa desde <code>index.js</code> o solo el componente que necesites. Cada componente funciona por separado.</p>
+      <div class="codigo">
+        <button class="codigo__copiar" type="button">Copiar</button>
+        <pre><code>&lt;script type="module"&gt;
+  import { UIButton, UIModal, UIToast, UIDataTable } from './index.js';
+&lt;/script&gt;
+
+&lt;script type="module" src="./components/ui-button.js"&gt;&lt;/script&gt;</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Pixel UI · Hecho con Custom Elements, Shadow DOM y slots.</p>
+  </footer>
+</body>
+</html>

@@ -7,9 +7,9 @@
 
 | Campo | Dato |
 |-------|------|
-| **Nombre y Apellido** | |
-| **Legajo** | |
-| **Correo electrónico** | |
+| **Nombre y Apellido** | Martín Carrasco |
+| **Legajo** | 32520 |
+| **Correo electrónico** | carrascomartin532@gmail.com |
 
 ---
 

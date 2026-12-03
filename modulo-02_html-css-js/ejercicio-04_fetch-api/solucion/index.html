@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explorador de personajes | Rick and Morty</title>
+  <meta name="description" content="Buscá y filtrá personajes de Rick and Morty usando su API pública.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <h1 class="header__titulo">Explorador de personajes</h1>
+    <p class="header__subtitulo">Datos de la API pública de Rick and Morty</p>
+  </header>
+
+  <main class="contenedor">
+    <form class="filtros" id="filtros" role="search">
+      <div class="campo campo--busqueda">
+        <label class="campo__label" for="busqueda">Buscar por nombre</label>
+        <input class="campo__input" type="search" id="busqueda" name="name" placeholder="Ej: Rick, Morty, Summer…" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label class="campo__label" for="estado">Estado</label>
+        <select class="campo__input" id="estado" name="status">
+          <option value="">Todos</option>
+          <option value="alive">Alive</option>
+          <option value="dead">Dead</option>
+          <option value="unknown">Unknown</option>
+        </select>
+      </div>
+    </form>
+
+    <section class="recientes" id="recientes" aria-labelledby="recientes-titulo" hidden>
+      <h2 class="recientes__titulo" id="recientes-titulo">Vistos recientemente</h2>
+      <ul class="recientes__lista" id="recientes-lista"></ul>
+    </section>
+
+    <p class="resultados-info" id="resultados-info" aria-live="polite"></p>
+
+    <section class="grilla" id="grilla" aria-label="Personajes" aria-busy="false"></section>
+
+    <div class="mensaje" id="mensaje" hidden>
+      <p class="mensaje__texto" id="mensaje-texto"></p>
+      <button class="boton" type="button" id="mensaje-boton"></button>
+    </div>
+
+    <nav class="paginacion" id="paginacion" aria-label="Paginación" hidden>
+      <button class="boton boton--outline" type="button" id="anterior">← Anterior</button>
+      <p class="paginacion__estado" id="pagina-actual">Página 1 de 1</p>
+      <button class="boton boton--outline" type="button" id="siguiente">Siguiente →</button>
+    </nav>
+  </main>
+
+  <dialog class="detalle" id="detalle" aria-label="Detalle del personaje">
+    <button class="detalle__cerrar" type="button" id="detalle-cerrar" aria-label="Cerrar detalle">✕</button>
+    <div class="detalle__contenido" id="detalle-contenido"></div>
+  </dialog>
+
+  <template id="template-tarjeta">
+    <article class="tarjeta">
+      <button class="tarjeta__boton" type="button">
+        <img class="tarjeta__imagen" src="" alt="" width="300" height="300" loading="lazy">
+        <span class="tarjeta__cuerpo">
+          <span class="tarjeta__nombre"></span>
+          <span class="tarjeta__estado"><span class="estado-punto"></span><span class="tarjeta__estado-texto"></span> · <span class="tarjeta__especie"></span></span>
+          <span class="tarjeta__dato"><span class="tarjeta__dato-label">Origen:</span> <span class="tarjeta__origen"></span></span>
+        </span>
+      </button>
+    </article>
+  </template>
+</body>
+</html>

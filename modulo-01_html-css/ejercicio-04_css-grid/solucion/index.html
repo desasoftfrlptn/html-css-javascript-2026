@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revista Horizonte | Magazine digital</title>
+  <meta name="description" content="Revista Horizonte: notas sobre tecnología, cultura, ciencia y sociedad.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="pagina">
+  <header class="header">
+    <a href="/" class="header__logo">Horizonte</a>
+    <nav aria-label="Navegación principal">
+      <ul class="nav">
+        <li><a class="nav__link" href="/" aria-current="page">Inicio</a></li>
+        <li><a class="nav__link" href="/magazine">Magazine</a></li>
+        <li><a class="nav__link" href="/secciones">Secciones</a></li>
+        <li><a class="nav__link" href="/contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contenido">
+    <article class="principal">
+      <img class="principal__imagen" src="https://picsum.photos/seed/horizonte/1000/560" alt="Personas trabajando con computadoras portátiles en un espacio de coworking" width="1000" height="560">
+      <p class="principal__meta"><span class="tarjeta__categoria">Sociedad</span> <time datetime="2026-05-04">4 de mayo de 2026</time> · Por Martín Carrasco</p>
+      <h1 class="principal__titulo">El trabajo remoto cumple seis años: qué quedó y qué cambió</h1>
+      <p>Lo que empezó como una medida de emergencia terminó transformando la manera en que millones de personas organizan su día. Hoy, el trabajo híbrido es la norma en muchas empresas, y las oficinas se rediseñaron para ser lugares de encuentro más que de producción individual.</p>
+      <h2>Las oficinas como punto de encuentro</h2>
+      <p>Las empresas descubrieron que el valor de juntarse está en las reuniones de planificación, en la integración de personas nuevas y en las conversaciones informales. Por eso muchas redujeron sus metros cuadrados y los convirtieron en salas colaborativas.</p>
+      <h2>Los desafíos pendientes</h2>
+      <p>La desconexión digital, la soledad y la dificultad para separar la vida personal de la laboral siguen siendo temas abiertos. Algunos países ya legislaron el derecho a desconectarse fuera del horario de trabajo.</p>
+      <p>Mientras tanto, los barrios residenciales ganaron vida durante la semana: cafés, espacios de coworking y comercios de cercanía crecieron gracias a quienes ya no viajan todos los días al centro.</p>
+    </article>
+
+    <aside class="sidebar">
+      <section class="sidebar__bloque">
+        <h2 class="sidebar__titulo">Artículos recientes</h2>
+        <ul class="sidebar__lista">
+          <li><a href="/notas/ciudad">El auge de las ciudades inteligentes</a></li>
+          <li><a href="/notas/marte">Lo que sabemos del agua en Marte</a></li>
+          <li><a href="/notas/padel">El boom del pádel en Latinoamérica</a></li>
+          <li><a href="/notas/tipografia">Tipografías variables en la web</a></li>
+        </ul>
+      </section>
+      <section class="sidebar__bloque">
+        <h2 class="sidebar__titulo">Newsletter</h2>
+        <p>Recibí las mejores notas de la semana todos los viernes.</p>
+        <form class="newsletter" action="/newsletter" method="POST">
+          <label class="newsletter__label" for="newsletter-email">Tu correo</label>
+          <div class="newsletter__fila">
+            <input class="newsletter__input" type="email" id="newsletter-email" name="email" placeholder="nombre@ejemplo.com" required>
+            <button class="boton" type="submit">Suscribirme</button>
+          </div>
+        </form>
+      </section>
+      <section class="sidebar__bloque">
+        <h2 class="sidebar__titulo">Seguinos</h2>
+        <ul class="redes">
+          <li><a class="redes__link" href="https://www.instagram.com/">Instagram</a></li>
+          <li><a class="redes__link" href="https://www.youtube.com/">YouTube</a></li>
+          <li><a class="redes__link" href="https://www.linkedin.com/">LinkedIn</a></li>
+          <li><a class="redes__link" href="https://www.threads.net/">Threads</a></li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="tarjetas" aria-labelledby="tarjetas-titulo">
+      <h2 class="tarjetas__titulo" id="tarjetas-titulo">Más notas</h2>
+      <!-- auto-fit vs auto-fill: cuando sobra espacio horizontal, auto-fill mantiene las pistas vacías reservadas (dejando huecos), mientras que auto-fit colapsa las columnas vacías a 0px para que las tarjetas existentes se estiren y ocupen todo el ancho -->
+      <div class="grid-contenedor">
+        <article class="tarjeta tarjeta--destacada">
+          <img class="tarjeta__imagen" src="https://picsum.photos/seed/ciudad/600/400" alt="Imagen ilustrativa de la nota El auge de las ciudades inteligentes" width="600" height="400" loading="lazy">
+          <div class="tarjeta__cuerpo">
+            <p class="tarjeta__meta"><span class="tarjeta__categoria">Tecnología</span> <time datetime="2026-05-02">2 de mayo de 2026</time></p>
+            <h3 class="tarjeta__titulo">El auge de las ciudades inteligentes</h3>
+            <p class="tarjeta__extracto">Sensores, datos abiertos y transporte conectado: cómo las ciudades usan la tecnología para mejorar la vida diaria.</p>
+            <a class="tarjeta__enlace" href="/notas/ciudad">Leer más<span class="visualmente-oculto"> sobre El auge de las ciudades inteligentes</span></a>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <img class="tarjeta__imagen" src="https://picsum.photos/seed/biblioteca/600/400" alt="Imagen ilustrativa de la nota Bibliotecas que se reinventan" width="600" height="400" loading="lazy">
+          <div class="tarjeta__cuerpo">
+            <p class="tarjeta__meta"><span class="tarjeta__categoria">Cultura</span> <time datetime="2026-05-01">1 de mayo de 2026</time></p>
+            <h3 class="tarjeta__titulo">Bibliotecas que se reinventan</h3>
+            <p class="tarjeta__extracto">Talleres, laboratorios de impresión 3D y espacios de coworking: la biblioteca ya no es solo un lugar para leer.</p>
+            <a class="tarjeta__enlace" href="/notas/biblioteca">Leer más<span class="visualmente-oculto"> sobre Bibliotecas que se reinventan</span></a>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <img class="tarjeta__imagen" src="https://picsum.photos/seed/marte/600/400" alt="Imagen ilustrativa de la nota Lo que sabemos del agua en Marte" width="600" height="400" loading="lazy">
+          <div class="tarjeta__cuerpo">
+            <p class="tarjeta__meta"><span class="tarjeta__categoria">Ciencia</span> <time datetime="2026-04-29">29 de abril de 2026</time></p>
+            <h3 class="tarjeta__titulo">Lo que sabemos del agua en Marte</h3>
+            <p class="tarjeta__extracto">Las últimas misiones aportan nuevas pistas sobre el pasado húmedo del planeta rojo.</p>
+            <a class="tarjeta__enlace" href="/notas/marte">Leer más<span class="visualmente-oculto"> sobre Lo que sabemos del agua en Marte</span></a>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <img class="tarjeta__imagen" src="https://picsum.photos/seed/monedas/600/400" alt="Imagen ilustrativa de la nota Monedas digitales de bancos centrales" width="600" height="400" loading="lazy">
+          <div class="tarjeta__cuerpo">
+            <p class="tarjeta__meta"><span class="tarjeta__categoria">Economía</span> <time datetime="2026-04-27">27 de abril de 2026</time></p>
+            <h3 class="tarjeta__titulo">Monedas digitales de bancos centrales</h3>
+            <p class="tarjeta__extracto">Varios países prueban versiones digitales de su moneda. Qué cambia para los usuarios comunes.</p>
+            <a class="tarjeta__enlace" href="/notas/monedas">Leer más<span class="visualmente-oculto"> sobre Monedas digitales de bancos centrales</span></a>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <img class="tarjeta__imagen" src="https://picsum.photos/seed/padel/600/400" alt="Imagen ilustrativa de la nota El boom del pádel en Latinoamérica" width="600" height="400" loading="lazy">
+          <div class="tarjeta__cuerpo">
+            <p class="tarjeta__meta"><span class="tarjeta__categoria">Deportes</span> <time datetime="2026-04-25">25 de abril de 2026</time></p>
+            <h3 class="tarjeta__titulo">El boom del pádel en Latinoamérica</h3>
+            <p class="tarjeta__extracto">Canchas nuevas en cada barrio y torneos con miles de inscriptos: por qué el pádel no para de crecer.</p>
+            <a class="tarjeta__enlace" href="/notas/padel">Leer más<span class="visualmente-oculto"> sobre El boom del pádel en Latinoamérica</span></a>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <img class="tarjeta__imagen" src="https://picsum.photos/seed/sueno/600/400" alt="Imagen ilustrativa de la nota Dormir bien también se entrena" width="600" height="400" loading="lazy">
+          <div class="tarjeta__cuerpo">
+            <p class="tarjeta__meta"><span class="tarjeta__categoria">Salud</span> <time datetime="2026-04-22">22 de abril de 2026</time></p>
+            <h3 class="tarjeta__titulo">Dormir bien también se entrena</h3>
+            <p class="tarjeta__extracto">Especialistas explican qué hábitos ayudan a mejorar la calidad del sueño sin recurrir a medicación.</p>
+            <a class="tarjeta__enlace" href="/notas/sueno">Leer más<span class="visualmente-oculto"> sobre Dormir bien también se entrena</span></a>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <img class="tarjeta__imagen" src="https://picsum.photos/seed/huerta/600/400" alt="Imagen ilustrativa de la nota Huertas urbanas en terrazas" width="600" height="400" loading="lazy">
+          <div class="tarjeta__cuerpo">
+            <p class="tarjeta__meta"><span class="tarjeta__categoria">Ambiente</span> <time datetime="2026-04-20">20 de abril de 2026</time></p>
+            <h3 class="tarjeta__titulo">Huertas urbanas en terrazas</h3>
+            <p class="tarjeta__extracto">Vecinos que convierten techos en espacios verdes productivos y cómo empezar con poco presupuesto.</p>
+            <a class="tarjeta__enlace" href="/notas/huerta">Leer más<span class="visualmente-oculto"> sobre Huertas urbanas en terrazas</span></a>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <img class="tarjeta__imagen" src="https://picsum.photos/seed/tipografia/600/400" alt="Imagen ilustrativa de la nota Tipografías variables en la web" width="600" height="400" loading="lazy">
+          <div class="tarjeta__cuerpo">
+            <p class="tarjeta__meta"><span class="tarjeta__categoria">Diseño</span> <time datetime="2026-04-18">18 de abril de 2026</time></p>
+            <h3 class="tarjeta__titulo">Tipografías variables en la web</h3>
+            <p class="tarjeta__extracto">Un solo archivo de fuente con infinitos pesos: ventajas y precauciones al usarlas.</p>
+            <a class="tarjeta__enlace" href="/notas/tipografia">Leer más<span class="visualmente-oculto"> sobre Tipografías variables en la web</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <figure class="cita">
+      <blockquote class="cita__texto">
+        <p>La oficina dejó de ser el lugar donde se trabaja para ser el lugar donde se trabaja en equipo.</p>
+      </blockquote>
+      <figcaption class="cita__autor">Laura Méndez, especialista en organizaciones</figcaption>
+    </figure>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Revista Horizonte</p>
+    <ul class="footer__links">
+      <li><a href="/privacidad">Privacidad</a></li>
+      <li><a href="/terminos">Términos</a></li>
+      <li><a href="/contacto">Contacto</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

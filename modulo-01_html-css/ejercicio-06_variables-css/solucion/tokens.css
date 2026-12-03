@@ -1,0 +1,174 @@
+/* TP-CHECK: 1.6 | CARRASCO-MARTIN | sin variables CSS este ejercicio sería imposible porque: habría que duplicar y reescribir cada regla de color por cada tema; con custom properties basta con redefinir las variables de color en un solo bloque */
+
+/* ===== Tokens: tema claro (por defecto) ===== */
+:root {
+  color-scheme: light;
+
+  --color-primario: #1d4ed8;
+  --color-primario-hover: #1e3a8a;
+  --color-sobre-primario: #ffffff;
+  --color-secundario: #6d28d9;
+  --color-secundario-hover: #4c1d95;
+  --color-sobre-secundario: #ffffff;
+  --color-fondo: #f1f5f9;
+  --color-superficie: #ffffff;
+  --color-texto: #0f172a;
+  --color-texto-suave: #475569;
+  --color-borde: #94a3b8;
+  --color-acento: #c2410c;
+  --color-sobre-acento: #ffffff;
+  --color-foco: #f59e0b;
+  --color-deshabilitado: #e2e8f0;
+  --color-texto-deshabilitado: #475569;
+
+  --color-info: #1e40af;
+  --color-info-fondo: #dbeafe;
+  --color-exito: #166534;
+  --color-exito-fondo: #dcfce7;
+  --color-alerta: #92400e;
+  --color-alerta-fondo: #fef3c7;
+  --color-error: #b91c1c;
+  --color-error-fondo: #fee2e2;
+
+  --font-familia: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-familia-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --fs-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8rem);
+  --fs-sm: clamp(0.875rem, 0.84rem + 0.2vw, 0.95rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --fs-lg: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --fs-xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --fs-2xl: clamp(2rem, 1.6rem + 2vw, 3rem);
+  --fw-normal: 400;
+  --fw-semi: 600;
+  --fw-bold: 700;
+  --lh-ajustado: 1.2;
+  --lh-normal: 1.6;
+
+  --sp-xs: 0.25rem;
+  --sp-sm: 0.5rem;
+  --sp-md: 1rem;
+  --sp-lg: 1.5rem;
+  --sp-xl: 2.5rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  --borde-fino: 1px;
+  --borde-grueso: 2px;
+  --foco-ancho: 3px;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.12);
+  --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.14);
+
+  --transition-rapida: 150ms ease;
+  --transition-normal: 300ms ease;
+
+  --ancho-maximo: 1100px;
+  --alto-imagen-card: 180px;
+}
+
+/* ===== Tokens: tema oscuro ===== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-primario: #93c5fd;
+  --color-primario-hover: #bfdbfe;
+  --color-sobre-primario: #0f172a;
+  --color-secundario: #c4b5fd;
+  --color-secundario-hover: #ddd6fe;
+  --color-sobre-secundario: #0f172a;
+  --color-fondo: #0b1120;
+  --color-superficie: #1e293b;
+  --color-texto: #f1f5f9;
+  --color-texto-suave: #cbd5e1;
+  --color-borde: #64748b;
+  --color-acento: #fdba74;
+  --color-sobre-acento: #0f172a;
+  --color-foco: #fbbf24;
+  --color-deshabilitado: #334155;
+  --color-texto-deshabilitado: #cbd5e1;
+
+  --color-info: #bfdbfe;
+  --color-info-fondo: #1e3a8a;
+  --color-exito: #bbf7d0;
+  --color-exito-fondo: #14532d;
+  --color-alerta: #fde68a;
+  --color-alerta-fondo: #78350f;
+  --color-error: #fecaca;
+  --color-error-fondo: #7f1d1d;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+/* ===== Tokens: preferencia del sistema operativo ===== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --color-primario: #93c5fd;
+    --color-primario-hover: #bfdbfe;
+    --color-sobre-primario: #0f172a;
+    --color-secundario: #c4b5fd;
+    --color-secundario-hover: #ddd6fe;
+    --color-sobre-secundario: #0f172a;
+    --color-fondo: #0b1120;
+    --color-superficie: #1e293b;
+    --color-texto: #f1f5f9;
+    --color-texto-suave: #cbd5e1;
+    --color-borde: #64748b;
+    --color-acento: #fdba74;
+    --color-sobre-acento: #0f172a;
+    --color-foco: #fbbf24;
+    --color-deshabilitado: #334155;
+    --color-texto-deshabilitado: #cbd5e1;
+
+    --color-info: #bfdbfe;
+    --color-info-fondo: #1e3a8a;
+    --color-exito: #bbf7d0;
+    --color-exito-fondo: #14532d;
+    --color-alerta: #fde68a;
+    --color-alerta-fondo: #78350f;
+    --color-error: #fecaca;
+    --color-error-fondo: #7f1d1d;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* ===== Tokens: tema sepia ===== */
+[data-theme="sepia"] {
+  color-scheme: light;
+
+  --color-primario: #7c3f12;
+  --color-primario-hover: #5a2d0c;
+  --color-sobre-primario: #fdf8ec;
+  --color-secundario: #4d5b1e;
+  --color-secundario-hover: #364014;
+  --color-sobre-secundario: #fdf8ec;
+  --color-fondo: #efe4cc;
+  --color-superficie: #fbf5e6;
+  --color-texto: #33261a;
+  --color-texto-suave: #5e4a35;
+  --color-borde: #a08a66;
+  --color-acento: #9a3412;
+  --color-sobre-acento: #fdf8ec;
+  --color-foco: #b45309;
+  --color-deshabilitado: #e4d8bd;
+  --color-texto-deshabilitado: #5e4a35;
+
+  --color-info: #1e3a8a;
+  --color-info-fondo: #e3e6ef;
+  --color-exito: #3f4f12;
+  --color-exito-fondo: #e6ebcf;
+  --color-alerta: #7c2d12;
+  --color-alerta-fondo: #f6dfb4;
+  --color-error: #991b1b;
+  --color-error-fondo: #f3d4c8;
+
+  --shadow-sm: 0 1px 3px rgba(51, 38, 26, 0.18);
+  --shadow-md: 0 8px 20px rgba(51, 38, 26, 0.2);
+}

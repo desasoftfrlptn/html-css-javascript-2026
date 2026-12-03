@@ -1,0 +1,275 @@
+/* ===== Componente: header ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-superficie);
+  border-bottom: var(--borde-fino) solid var(--color-borde);
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.header__contenido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-md);
+  padding-block: var(--sp-md);
+}
+
+.header__logo {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+/* ===== Componente: paleta de colores ===== */
+.paleta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--sp-md);
+  padding: 0;
+  list-style: none;
+}
+
+.paleta__item {
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  background-color: var(--color-superficie);
+  border: var(--borde-fino) solid var(--color-borde);
+  border-radius: var(--radius-md);
+}
+
+.paleta__muestra {
+  height: var(--sp-xl);
+  border-bottom: var(--borde-fino) solid var(--color-borde);
+}
+
+.paleta__nombre {
+  display: block;
+  padding: var(--sp-sm);
+}
+
+.paleta__muestra--primario { background-color: var(--color-primario); }
+.paleta__muestra--secundario { background-color: var(--color-secundario); }
+.paleta__muestra--fondo { background-color: var(--color-fondo); }
+.paleta__muestra--superficie { background-color: var(--color-superficie); }
+.paleta__muestra--texto { background-color: var(--color-texto); }
+.paleta__muestra--texto-suave { background-color: var(--color-texto-suave); }
+.paleta__muestra--borde { background-color: var(--color-borde); }
+.paleta__muestra--acento { background-color: var(--color-acento); }
+
+/* ===== Componente: botones ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  padding: var(--sp-sm) var(--sp-lg);
+  font: inherit;
+  font-weight: var(--fw-semi);
+  line-height: var(--lh-ajustado);
+  border: var(--borde-grueso) solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition-rapida), color var(--transition-rapida), border-color var(--transition-rapida), box-shadow var(--transition-rapida);
+}
+
+.btn:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--primario {
+  color: var(--color-sobre-primario);
+  background-color: var(--color-primario);
+}
+
+.btn--primario:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.btn--secundario {
+  color: var(--color-sobre-secundario);
+  background-color: var(--color-secundario);
+}
+
+.btn--secundario:hover {
+  background-color: var(--color-secundario-hover);
+}
+
+.btn--outlined {
+  color: var(--color-primario);
+  background-color: transparent;
+  border-color: var(--color-primario);
+}
+
+.btn--outlined:hover {
+  color: var(--color-sobre-primario);
+  background-color: var(--color-primario);
+}
+
+.btn:disabled {
+  color: var(--color-texto-deshabilitado);
+  background-color: var(--color-deshabilitado);
+  border-color: var(--color-deshabilitado);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ===== Componente: tarjeta ===== */
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-superficie);
+  border: var(--borde-fino) solid var(--color-borde);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-normal), background-color var(--transition-normal);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card__imagen {
+  width: 100%;
+  height: var(--alto-imagen-card);
+  object-fit: cover;
+}
+
+.card__cuerpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--sp-sm);
+  padding: var(--sp-md);
+}
+
+.card__texto {
+  color: var(--color-texto-suave);
+}
+
+.card__cuerpo .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* ===== Componente: formularios ===== */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xs);
+}
+
+.campo__label {
+  font-weight: var(--fw-semi);
+}
+
+.campo__control {
+  width: 100%;
+  padding: var(--sp-sm) var(--sp-md);
+  font: inherit;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: var(--borde-grueso) solid var(--color-borde);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-rapida), background-color var(--transition-normal);
+}
+
+.campo__control:hover {
+  border-color: var(--color-primario);
+}
+
+.campo__control:focus {
+  outline: var(--foco-ancho) solid var(--color-foco);
+  outline-offset: var(--borde-fino);
+  border-color: var(--color-primario);
+}
+
+.campo__control--error,
+.campo__control[aria-invalid="true"] {
+  border-color: var(--color-error);
+  background-color: var(--color-error-fondo);
+}
+
+.campo__control:disabled {
+  color: var(--color-texto-deshabilitado);
+  background-color: var(--color-deshabilitado);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.campo__mensaje-error {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semi);
+  color: var(--color-error);
+}
+
+/* ===== Componente: badges ===== */
+.badge {
+  display: inline-block;
+  padding: var(--sp-xs) var(--sp-sm);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  border-radius: var(--radius-full);
+}
+
+.badge--primario {
+  color: var(--color-sobre-primario);
+  background-color: var(--color-primario);
+}
+
+.badge--secundario {
+  color: var(--color-sobre-secundario);
+  background-color: var(--color-secundario);
+}
+
+.badge--acento {
+  color: var(--color-sobre-acento);
+  background-color: var(--color-acento);
+}
+
+.badge--exito {
+  color: var(--color-exito);
+  background-color: var(--color-exito-fondo);
+}
+
+/* ===== Componente: alertas ===== */
+.alert {
+  padding: var(--sp-md);
+  border-left: var(--sp-xs) solid currentColor;
+  border-radius: var(--radius-sm);
+}
+
+.alert__titulo {
+  font-weight: var(--fw-bold);
+}
+
+.alert--info {
+  color: var(--color-info);
+  background-color: var(--color-info-fondo);
+}
+
+.alert--success {
+  color: var(--color-exito);
+  background-color: var(--color-exito-fondo);
+}
+
+.alert--warning {
+  color: var(--color-alerta);
+  background-color: var(--color-alerta-fondo);
+}
+
+.alert--error {
+  color: var(--color-error);
+  background-color: var(--color-error-fondo);
+}
+
+/* ===== Componente: footer ===== */
+.footer {
+  padding-block: var(--sp-lg);
+  font-size: var(--fs-sm);
+  text-align: center;
+  color: var(--color-texto-suave);
+}

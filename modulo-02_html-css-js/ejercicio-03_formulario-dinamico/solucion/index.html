@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alta de evento y participantes</title>
+  <meta name="description" content="Formulario para cargar un evento y sus participantes, generar un resumen y exportarlo a JSON.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="contenedor">
+    <h1 class="titulo">Nuevo evento</h1>
+
+    <form class="formulario" id="form-evento" novalidate>
+      <fieldset class="bloque">
+        <legend class="bloque__titulo">Datos del evento</legend>
+        <div class="bloque__fila">
+          <div class="campo">
+            <label class="campo__label" for="evento-nombre">Nombre del evento</label>
+            <input class="campo__input" type="text" id="evento-nombre" name="evento" required minlength="3" aria-describedby="evento-nombre-error">
+            <p class="error-message" id="evento-nombre-error" hidden></p>
+          </div>
+          <div class="campo">
+            <label class="campo__label" for="evento-fecha">Fecha</label>
+            <input class="campo__input" type="date" id="evento-fecha" name="fecha" required aria-describedby="evento-fecha-error">
+            <p class="error-message" id="evento-fecha-error" hidden></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="bloque">
+        <legend class="bloque__titulo">Participantes <span class="bloque__contador" id="contador-participantes">(0)</span></legend>
+        <div class="participantes" id="participantes"></div>
+        <button class="boton boton--secundario" type="button" id="agregar-participante">+ Agregar participante</button>
+      </fieldset>
+
+      <div class="acciones">
+        <button class="boton" type="submit">Generar resumen</button>
+        <button class="boton boton--outline" type="button" id="exportar-json">Exportar JSON</button>
+      </div>
+      <p class="mensaje-global" id="mensaje-global" role="alert"></p>
+    </form>
+
+    <section class="resumen" id="resumen" aria-labelledby="resumen-titulo" hidden>
+      <h2 id="resumen-titulo">Resumen</h2>
+      <dl class="resumen__datos" id="resumen-datos"></dl>
+      <div class="campo resumen__busqueda">
+        <label class="campo__label" for="buscar-participante">Buscar participante</label>
+        <input class="campo__input" type="search" id="buscar-participante" placeholder="Nombre o email">
+      </div>
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <caption class="visualmente-oculto">Participantes del evento</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Email</th>
+              <th scope="col">Rol</th>
+            </tr>
+          </thead>
+          <tbody id="resumen-tabla"></tbody>
+        </table>
+      </div>
+      <p class="resumen__vacio" id="resumen-vacio" hidden>No hay participantes que coincidan con la búsqueda.</p>
+    </section>
+
+    <section class="preview" aria-labelledby="preview-titulo">
+      <h2 id="preview-titulo">Vista previa del JSON</h2>
+      <pre class="preview__codigo" id="preview-json"></pre>
+    </section>
+  </main>
+</body>
+</html>

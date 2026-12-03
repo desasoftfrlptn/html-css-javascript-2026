@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de propinas | La Esquina</title>
+  <meta name="description" content="Calculá la propina y cuánto paga cada persona en tiempo real.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="calculadora">
+    <h1 class="calculadora__titulo">Calculadora de propinas</h1>
+
+    <div class="calculadora__panel">
+      <section class="entradas" aria-label="Datos de la cuenta">
+        <div class="campo">
+          <label class="campo__label" for="monto">Monto de la cuenta</label>
+          <div class="campo__con-prefijo">
+            <span class="campo__prefijo" aria-hidden="true">$</span>
+            <input class="campo__input" type="number" id="monto" min="0" max="10000000" step="0.01" placeholder="0.00" inputmode="decimal">
+          </div>
+        </div>
+
+        <fieldset class="propinas">
+          <legend class="campo__label">Propina</legend>
+          <div class="propinas__grilla">
+            <button class="propinas__boton" type="button" data-porcentaje="10">10%</button>
+            <button class="propinas__boton" type="button" data-porcentaje="15">15%</button>
+            <button class="propinas__boton" type="button" data-porcentaje="18">18%</button>
+            <button class="propinas__boton" type="button" data-porcentaje="20">20%</button>
+            <button class="propinas__boton" type="button" data-porcentaje="custom">Custom</button>
+          </div>
+          <div class="campo campo--custom" id="campo-custom" hidden>
+            <label class="campo__label" for="porcentaje-custom">Porcentaje personalizado</label>
+            <div class="campo__con-prefijo">
+              <input class="campo__input" type="number" id="porcentaje-custom" min="0" max="100" step="1" placeholder="0" disabled>
+              <span class="campo__prefijo" aria-hidden="true">%</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label class="campo__label" for="personas">Cantidad de personas</label>
+          <input class="campo__input" type="number" id="personas" min="1" max="100" step="1" value="1" aria-describedby="error-personas">
+          <p class="campo__error" id="error-personas" hidden>La cantidad de personas tiene que ser mayor a 0.</p>
+        </div>
+      </section>
+
+      <section class="resultados" aria-label="Resultados" aria-live="polite">
+        <div class="resultado">
+          <p class="resultado__label">Propina total</p>
+          <p class="resultado__valor" id="propina-total">$0.00</p>
+        </div>
+        <div class="resultado">
+          <p class="resultado__label">Total a pagar</p>
+          <p class="resultado__valor" id="total">$0.00</p>
+        </div>
+        <div class="resultado resultado--destacado">
+          <p class="resultado__label">Cada persona paga</p>
+          <p class="resultado__valor" id="por-persona">$0.00</p>
+        </div>
+        <div class="resultados__acciones">
+          <button class="boton boton--secundario" type="button" id="copiar">Copiar resultado</button>
+          <button class="boton" type="button" id="resetear">Resetear</button>
+        </div>
+        <p class="resultados__mensaje" id="mensaje-copiado"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis notas</title>
+  <meta name="description" content="Aplicación de notas que guarda todo en tu navegador con localStorage.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1 class="header__titulo">Mis notas</h1>
+    <button class="boton" type="button" id="nueva-nota">+ Nueva nota</button>
+  </header>
+
+  <main class="contenedor">
+    <p class="aviso" id="aviso" role="alert" hidden></p>
+
+    <section class="editor" id="editor" aria-labelledby="editor-titulo" hidden>
+      <div class="editor__cabecera">
+        <h2 class="editor__titulo" id="editor-titulo">Nueva nota</h2>
+        <button class="boton-icono" type="button" id="cerrar-editor" aria-label="Cerrar formulario">✕</button>
+      </div>
+      <form class="formulario" id="form-nota" novalidate>
+        <div class="campo">
+          <label class="campo__label" for="nota-titulo">Título</label>
+          <input class="campo__input" type="text" id="nota-titulo" maxlength="80" required aria-describedby="nota-titulo-error">
+          <p class="campo__error" id="nota-titulo-error" hidden>El título es obligatorio.</p>
+        </div>
+        <div class="campo">
+          <label class="campo__label" for="nota-contenido">Contenido</label>
+          <textarea class="campo__input" id="nota-contenido" rows="5" required aria-describedby="nota-contenido-error"></textarea>
+          <p class="campo__error" id="nota-contenido-error" hidden>El contenido es obligatorio.</p>
+        </div>
+        <div class="campo">
+          <label class="campo__label" for="nota-categoria">Categoría</label>
+          <select class="campo__input" id="nota-categoria">
+            <option value="trabajo">Trabajo</option>
+            <option value="personal">Personal</option>
+            <option value="estudio">Estudio</option>
+            <option value="ideas">Ideas</option>
+          </select>
+        </div>
+        <div class="formulario__acciones">
+          <button class="boton" type="submit" id="guardar-nota">Guardar</button>
+          <button class="boton boton--ghost" type="button" id="cancelar-nota">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="herramientas" aria-label="Búsqueda y filtros">
+      <div class="campo">
+        <label class="campo__label" for="busqueda">Buscar</label>
+        <input class="campo__input" type="search" id="busqueda" placeholder="Buscar en títulos y contenido">
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar por categoría">
+        <button class="pill pill--todas activo" type="button" data-categoria="todas" aria-pressed="true">Todas</button>
+        <button class="pill pill--trabajo" type="button" data-categoria="trabajo" aria-pressed="false">Trabajo</button>
+        <button class="pill pill--personal" type="button" data-categoria="personal" aria-pressed="false">Personal</button>
+        <button class="pill pill--estudio" type="button" data-categoria="estudio" aria-pressed="false">Estudio</button>
+        <button class="pill pill--ideas" type="button" data-categoria="ideas" aria-pressed="false">Ideas</button>
+      </div>
+    </section>
+
+    <p class="vacio" id="vacio" hidden></p>
+    <section class="grilla" id="grilla" aria-label="Notas"></section>
+  </main>
+
+  <dialog class="modal" id="modal-ver" aria-labelledby="modal-ver-titulo">
+    <div class="modal__cuerpo">
+      <p class="modal__categoria" id="modal-ver-categoria"></p>
+      <h2 class="modal__titulo" id="modal-ver-titulo"></h2>
+      <p class="modal__fecha" id="modal-ver-fecha"></p>
+      <p class="modal__contenido" id="modal-ver-contenido"></p>
+      <form method="dialog" class="modal__acciones">
+        <button class="boton" type="submit">Cerrar</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="modal-confirmar" aria-labelledby="modal-confirmar-titulo">
+    <form method="dialog" class="modal__cuerpo">
+      <h2 class="modal__titulo" id="modal-confirmar-titulo">¿Eliminar esta nota?</h2>
+      <p id="modal-confirmar-texto"></p>
+      <div class="modal__acciones">
+        <button class="boton boton--ghost" type="submit" value="cancelar">Cancelar</button>
+        <button class="boton boton--peligro" type="submit" value="eliminar">Eliminar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
