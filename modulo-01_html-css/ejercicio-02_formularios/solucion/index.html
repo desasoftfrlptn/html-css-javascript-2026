@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | Estudio Pixel</title>
+  <meta name="description" content="Formulario de contacto de Estudio Pixel, agencia de diseño web.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a href="/" class="header__logo">
+      <img src="https://placehold.co/150x48/png?text=Estudio+Pixel" alt="Estudio Pixel, ir a la página de inicio" width="150" height="48">
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <ul class="nav__lista">
+        <li><a class="nav__link" href="/">Inicio</a></li>
+        <li><a class="nav__link" href="/servicios">Servicios</a></li>
+        <li><a class="nav__link" href="/proyectos">Proyectos</a></li>
+        <li><a class="nav__link" href="/contacto" aria-current="page">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+    <h1 class="main__titulo">Contactanos</h1>
+    <p class="main__subtitulo">Dejanos tu mensaje y te respondemos en menos de 48 horas.</p>
+
+    <p class="nota-requeridos">Los campos marcados con <span class="requerido" aria-hidden="true">*</span> son obligatorios.</p>
+
+    <form class="formulario" action="/contacto/enviar" method="POST">
+      <fieldset class="formulario__grupo">
+        <legend class="formulario__leyenda">Datos personales</legend>
+
+        <div class="campo">
+          <label class="campo__label" for="nombre">Nombre completo <span class="requerido" aria-hidden="true">*</span></label>
+          <input class="campo__input" type="text" id="nombre" name="nombre" autocomplete="name" minlength="3" required aria-required="true" aria-describedby="nombre-error" placeholder=" ">
+          <p class="error-message" id="nombre-error">Ingresá tu nombre (mínimo 3 caracteres).</p>
+        </div>
+
+        <div class="campo">
+          <label class="campo__label" for="email">Correo electrónico <span class="requerido" aria-hidden="true">*</span></label>
+          <input class="campo__input" type="email" id="email" name="email" autocomplete="email" placeholder="nombre@ejemplo.com" pattern="[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}" required aria-required="true" aria-describedby="email-error">
+          <p class="error-message" id="email-error">Ingresá un correo válido, por ejemplo nombre@ejemplo.com.</p>
+        </div>
+
+        <div class="campo">
+          <label class="campo__label" for="telefono">Teléfono</label>
+          <input class="campo__input" type="tel" id="telefono" name="telefono" autocomplete="tel" placeholder="11 2345-6789" pattern="[0-9+\s\-]{8,20}" aria-describedby="telefono-error">
+          <p class="error-message" id="telefono-error">Usá solo números, espacios, guiones o +, entre 8 y 20 caracteres.</p>
+        </div>
+
+        <div class="campo">
+          <label class="campo__label" for="pais">País</label>
+          <input class="campo__input" type="text" id="pais" name="pais" list="paises" autocomplete="country-name" placeholder=" ">
+          <datalist id="paises">
+            <option value="Argentina"></option>
+            <option value="Bolivia"></option>
+            <option value="Brasil"></option>
+            <option value="Chile"></option>
+            <option value="Colombia"></option>
+            <option value="México"></option>
+            <option value="Paraguay"></option>
+            <option value="Perú"></option>
+            <option value="Uruguay"></option>
+          </datalist>
+        </div>
+      </fieldset>
+
+      <fieldset class="formulario__grupo">
+        <legend class="formulario__leyenda">Tu consulta</legend>
+
+        <fieldset class="formulario__radios">
+          <legend class="campo__label">Tipo de mensaje <span class="requerido" aria-hidden="true">*</span></legend>
+          <div class="opcion">
+            <input class="opcion__input" type="radio" id="tipo-consulta" name="tipo" value="consulta" required checked>
+            <label class="opcion__label" for="tipo-consulta">Consulta</label>
+          </div>
+          <div class="opcion">
+            <input class="opcion__input" type="radio" id="tipo-sugerencia" name="tipo" value="sugerencia">
+            <label class="opcion__label" for="tipo-sugerencia">Sugerencia</label>
+          </div>
+          <div class="opcion">
+            <input class="opcion__input" type="radio" id="tipo-presupuesto" name="tipo" value="presupuesto">
+            <label class="opcion__label" for="tipo-presupuesto">Pedido de presupuesto</label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label class="campo__label" for="motivo">Motivo <span class="requerido" aria-hidden="true">*</span></label>
+          <select class="campo__input" id="motivo" name="motivo" required aria-required="true" aria-describedby="motivo-error">
+            <option value="">Seleccioná un motivo</option>
+            <option value="web">Diseño de sitio web</option>
+            <option value="app">Aplicación móvil</option>
+            <option value="branding">Branding e identidad</option>
+            <option value="otro">Otro</option>
+          </select>
+          <p class="error-message" id="motivo-error">Elegí un motivo de la lista.</p>
+        </div>
+
+        <div class="campo">
+          <label class="campo__label" for="mensaje">Mensaje <span class="requerido" aria-hidden="true">*</span></label>
+          <textarea class="campo__input campo__input--textarea" id="mensaje" name="mensaje" rows="6" minlength="20" maxlength="1000" required aria-required="true" aria-describedby="mensaje-ayuda mensaje-error" placeholder=" "></textarea>
+          <p class="campo__ayuda" id="mensaje-ayuda">Entre 20 y 1000 caracteres.</p>
+          <p class="error-message" id="mensaje-error">El mensaje debe tener al menos 20 caracteres.</p>
+        </div>
+
+        <div class="campo">
+          <label class="campo__label" for="ticket">Número de ticket</label>
+          <input class="campo__input" type="text" id="ticket" name="ticket" value="Se asigna al enviar" disabled>
+        </div>
+      </fieldset>
+
+      <div class="campo campo--checkbox">
+        <input class="opcion__input" type="checkbox" id="terminos" name="terminos" required aria-required="true" aria-describedby="terminos-error">
+        <label class="opcion__label" for="terminos">Acepto los <a href="/terminos">términos y condiciones</a> <span class="requerido" aria-hidden="true">*</span></label>
+        <p class="error-message" id="terminos-error">Tenés que aceptar los términos para enviar el formulario.</p>
+      </div>
+
+      <div class="campo campo--checkbox">
+        <input class="opcion__input" type="checkbox" id="novedades" name="novedades">
+        <label class="opcion__label" for="novedades">Quiero recibir novedades por correo</label>
+      </div>
+
+      <button class="boton" type="submit">Enviar</button>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <p><small>&copy; 2026 Estudio Pixel. Todos los derechos reservados.</small></p>
+  </footer>
+<!-- La diferencia entre aria-required y required es: required le habla al navegador para validar y bloquear el envío si el campo está vacío; aria-required le habla únicamente a los lectores de pantalla para anunciar que el dato es obligatorio, sin impedir el envío -->
+</body>
+</html>

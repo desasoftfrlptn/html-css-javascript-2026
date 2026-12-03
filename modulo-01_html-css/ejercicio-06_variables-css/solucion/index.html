@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de diseño | Estudio Pixel</title>
+  <meta name="description" content="Demostración del sistema de diseño con CSS Custom Properties y temas claro, oscuro y sepia.">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+  <header class="header">
+    <div class="contenedor header__contenido">
+      <a href="/" class="header__logo">Pixel UI</a>
+      <button class="btn btn--outlined" id="theme-toggle" type="button">
+        <span aria-hidden="true">◐</span>
+        <span class="theme-toggle__texto">Cambiar tema</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="seccion" aria-labelledby="titulo-tipografia">
+      <h2 class="seccion__titulo" id="titulo-tipografia">Tipografía</h2>
+      <div class="pila">
+        <h1>Heading 1 — Sistema de diseño</h1>
+        <h2>Heading 2 — Componentes reutilizables</h2>
+        <h3>Heading 3 — Tokens de diseño</h3>
+        <h4>Heading 4 — Detalles de implementación</h4>
+        <p>Este es un párrafo de ejemplo. Todo el texto de la página usa los tokens de tamaño, interlineado y color definidos en <code>tokens.css</code>, por eso cambia automáticamente al cambiar de tema.</p>
+        <p><small>Texto pequeño para notas, ayudas y metadatos.</small></p>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-colores">
+      <h2 class="seccion__titulo" id="titulo-colores">Colores</h2>
+      <ul class="paleta">
+        <li class="paleta__item"><div class="paleta__muestra paleta__muestra--primario"></div><code class="paleta__nombre">--color-primario</code></li>
+        <li class="paleta__item"><div class="paleta__muestra paleta__muestra--secundario"></div><code class="paleta__nombre">--color-secundario</code></li>
+        <li class="paleta__item"><div class="paleta__muestra paleta__muestra--acento"></div><code class="paleta__nombre">--color-acento</code></li>
+        <li class="paleta__item"><div class="paleta__muestra paleta__muestra--fondo"></div><code class="paleta__nombre">--color-fondo</code></li>
+        <li class="paleta__item"><div class="paleta__muestra paleta__muestra--superficie"></div><code class="paleta__nombre">--color-superficie</code></li>
+        <li class="paleta__item"><div class="paleta__muestra paleta__muestra--texto"></div><code class="paleta__nombre">--color-texto</code></li>
+        <li class="paleta__item"><div class="paleta__muestra paleta__muestra--texto-suave"></div><code class="paleta__nombre">--color-texto-suave</code></li>
+        <li class="paleta__item"><div class="paleta__muestra paleta__muestra--borde"></div><code class="paleta__nombre">--color-borde</code></li>
+      </ul>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-botones">
+      <h2 class="seccion__titulo" id="titulo-botones">Botones</h2>
+      <div class="fila">
+        <button class="btn btn--primario" type="button">Primario</button>
+        <button class="btn btn--secundario" type="button">Secundario</button>
+        <button class="btn btn--outlined" type="button">Outlined</button>
+        <button class="btn btn--primario" type="button" disabled>Deshabilitado</button>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-cards">
+      <h2 class="seccion__titulo" id="titulo-cards">Tarjetas</h2>
+      <div class="grilla">
+        <article class="card">
+          <img class="card__imagen" src="https://picsum.photos/seed/montana/600/360" alt="Paisaje de montañas al atardecer" width="600" height="360">
+          <div class="card__cuerpo">
+            <h3>Viaje a la cordillera</h3>
+            <p class="card__texto">Una guía para recorrer los mejores miradores de la cordillera en una semana.</p>
+            <button class="btn btn--primario" type="button">Leer guía</button>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card__imagen" src="https://picsum.photos/seed/escritorio/600/360" alt="Escritorio con una computadora y una taza de café" width="600" height="360">
+          <div class="card__cuerpo">
+            <h3>Espacio de trabajo</h3>
+            <p class="card__texto">Ideas para armar un escritorio cómodo y ordenado en casa.</p>
+            <button class="btn btn--secundario" type="button">Ver ideas</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-forms">
+      <h2 class="seccion__titulo" id="titulo-forms">Formularios</h2>
+      <form class="grilla" action="#" method="post">
+        <div class="campo">
+          <label class="campo__label" for="input-default">Input (default / focus)</label>
+          <input class="campo__control" id="input-default" type="text" placeholder="Hacé foco acá">
+        </div>
+        <div class="campo">
+          <label class="campo__label" for="input-error">Input con error</label>
+          <input class="campo__control campo__control--error" id="input-error" type="email" value="correo-invalido" aria-invalid="true" aria-describedby="input-error-msg">
+          <span class="campo__mensaje-error" id="input-error-msg">Ingresá un correo válido.</span>
+        </div>
+        <div class="campo">
+          <label class="campo__label" for="input-disabled">Input deshabilitado</label>
+          <input class="campo__control" id="input-disabled" type="text" value="No editable" disabled>
+        </div>
+        <div class="campo">
+          <label class="campo__label" for="textarea-default">Textarea</label>
+          <textarea class="campo__control" id="textarea-default" rows="3"></textarea>
+        </div>
+        <div class="campo">
+          <label class="campo__label" for="textarea-error">Textarea con error</label>
+          <textarea class="campo__control campo__control--error" id="textarea-error" rows="3" aria-invalid="true" aria-describedby="textarea-error-msg">Muy corto</textarea>
+          <span class="campo__mensaje-error" id="textarea-error-msg">El mensaje debe tener al menos 20 caracteres.</span>
+        </div>
+        <div class="campo">
+          <label class="campo__label" for="textarea-disabled">Textarea deshabilitado</label>
+          <textarea class="campo__control" id="textarea-disabled" rows="3" disabled>Solo lectura</textarea>
+        </div>
+        <div class="campo">
+          <label class="campo__label" for="select-default">Select</label>
+          <select class="campo__control" id="select-default">
+            <option>Opción 1</option>
+            <option>Opción 2</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label class="campo__label" for="select-error">Select con error</label>
+          <select class="campo__control campo__control--error" id="select-error" aria-invalid="true" aria-describedby="select-error-msg">
+            <option value="">Elegí una opción</option>
+            <option>Opción 1</option>
+          </select>
+          <span class="campo__mensaje-error" id="select-error-msg">Tenés que elegir una opción.</span>
+        </div>
+        <div class="campo">
+          <label class="campo__label" for="select-disabled">Select deshabilitado</label>
+          <select class="campo__control" id="select-disabled" disabled>
+            <option>No disponible</option>
+          </select>
+        </div>
+      </form>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-badges">
+      <h2 class="seccion__titulo" id="titulo-badges">Badges</h2>
+      <div class="fila">
+        <span class="badge badge--primario">Nuevo</span>
+        <span class="badge badge--secundario">Beta</span>
+        <span class="badge badge--acento">Destacado</span>
+        <span class="badge badge--exito">Activo</span>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-alertas">
+      <h2 class="seccion__titulo" id="titulo-alertas">Alertas</h2>
+      <div class="pila">
+        <div class="alert alert--info" role="status"><p class="alert__titulo">Información</p><p>Hay una nueva versión del sistema de diseño disponible.</p></div>
+        <div class="alert alert--success" role="status"><p class="alert__titulo">Éxito</p><p>Los cambios se guardaron correctamente.</p></div>
+        <div class="alert alert--warning" role="status"><p class="alert__titulo">Atención</p><p>Tu sesión vence en 5 minutos.</p></div>
+        <div class="alert alert--error" role="alert"><p class="alert__titulo">Error</p><p>No se pudo conectar con el servidor.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Pixel UI — Sistema de diseño</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,285 @@
+/* TP-CHECK: 1.2 | CARRASCO-MARTIN | un label explícito con for es importante porque: queda siempre visible (el placeholder desaparece al escribir) y al hacer clic sobre el texto enfoca automáticamente el input */
+:root {
+  --color-primario: #1d4ed8;
+  --color-primario-oscuro: #1e3a8a;
+  --color-fondo: #f8fafc;
+  --color-superficie: #ffffff;
+  --color-texto: #1e293b;
+  --color-texto-suave: #475569;
+  --color-borde: #94a3b8;
+  --color-error: #b91c1c;
+  --color-exito: #15803d;
+  --color-deshabilitado: #e2e8f0;
+  --color-foco: #f59e0b;
+  --radio: 6px;
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  line-height: 1.5;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+a {
+  color: var(--color-primario);
+}
+
+a:focus-visible,
+.boton:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.header__logo img {
+  display: block;
+}
+
+.nav__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav__link[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.main__titulo {
+  margin-bottom: 0.25rem;
+}
+
+.main__subtitulo,
+.nota-requeridos,
+.campo__ayuda {
+  color: var(--color-texto-suave);
+}
+
+.requerido {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.formulario__grupo {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.formulario__leyenda {
+  padding: 0 0.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.formulario__radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: none;
+}
+
+.formulario__radios legend {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.campo--checkbox {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.campo__label {
+  font-weight: 600;
+}
+
+.campo__ayuda {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.campo__input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo__input--textarea {
+  resize: vertical;
+}
+
+.campo__input:hover {
+  border-color: var(--color-primario);
+}
+
+.campo__input:focus {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+  border-color: var(--color-primario-oscuro);
+}
+
+.campo__input:disabled {
+  color: var(--color-texto-suave);
+  background-color: var(--color-deshabilitado);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.campo__input:not(:placeholder-shown):valid,
+select.campo__input:valid {
+  border-color: var(--color-exito);
+}
+
+.campo__input:not(:placeholder-shown):invalid,
+select.campo__input:user-invalid {
+  border-color: var(--color-error);
+  background-color: #fef2f2;
+}
+
+.error-message {
+  display: none;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+.campo__input:not(:placeholder-shown):invalid ~ .error-message,
+.campo__input:user-invalid ~ .error-message,
+.opcion__input:user-invalid ~ .error-message {
+  display: block;
+}
+
+.campo--checkbox .error-message {
+  width: 100%;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.opcion__input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0 0.4rem 0 0;
+  accent-color: var(--color-primario);
+  cursor: pointer;
+}
+
+.opcion__input:hover {
+  outline: 2px solid var(--color-borde);
+}
+
+.opcion__input:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.opcion__input:valid + .opcion__label {
+  color: var(--color-texto);
+}
+
+.opcion__input:user-invalid + .opcion__label {
+  color: var(--color-error);
+}
+
+.opcion__input:disabled + .opcion__label {
+  color: var(--color-texto-suave);
+  cursor: not-allowed;
+}
+
+.opcion__label {
+  cursor: pointer;
+}
+
+.boton {
+  align-self: flex-start;
+  padding: 0.75rem 2rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-superficie);
+  background-color: var(--color-primario);
+  border: none;
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.boton:hover {
+  background-color: var(--color-primario-oscuro);
+}
+
+.boton:disabled {
+  background-color: var(--color-borde);
+  cursor: not-allowed;
+}
+
+.footer {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-texto-suave);
+  border-top: 1px solid var(--color-borde);
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tareas del día | La Esquina</title>
+  <meta name="description" content="Lista de tareas del personal del restaurante.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__titulo">Tareas del día</h1>
+      <p class="app__contador" id="contador" aria-live="polite">Pendientes: 0</p>
+    </header>
+
+    <form class="nueva-tarea" id="form-tarea" novalidate>
+      <label class="visualmente-oculto" for="input-tarea">Nueva tarea</label>
+      <input class="nueva-tarea__input" type="text" id="input-tarea" placeholder="Ej: Reponer servilletas en el salón" autocomplete="off" aria-describedby="error-tarea">
+      <button class="boton" type="submit">Agregar</button>
+    </form>
+    <p class="mensaje-error" id="error-tarea" aria-live="assertive"></p>
+
+    <div class="filtros" role="group" aria-label="Filtrar tareas">
+      <button class="filtros__boton activo" type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+      <button class="filtros__boton" type="button" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
+      <button class="filtros__boton" type="button" data-filtro="completadas" aria-pressed="false">Completadas</button>
+    </div>
+
+    <ul class="lista" id="lista-tareas"></ul>
+
+    <p class="ayuda">Hacé click en una tarea para completarla, doble click para editarla y <kbd>Ctrl</kbd> + <kbd>Z</kbd> para deshacer.</p>
+  </main>
+</body>
+</html>

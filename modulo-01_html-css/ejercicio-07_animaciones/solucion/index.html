@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulso — Auriculares inteligentes</title>
+  <meta name="description" content="Landing de lanzamiento de Pulso, los auriculares con cancelación de ruido adaptativa.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="animations.css">
+  <noscript><style>.reveal { opacity: 1; }</style></noscript>
+  <script src="observer.js" defer></script>
+</head>
+<body>
+  <div class="progreso" aria-hidden="true"></div>
+
+  <header class="header">
+    <a href="#inicio" class="header__logo">Pulso</a>
+    <nav aria-label="Navegación principal">
+      <ul class="nav">
+        <li><a class="nav__link" href="#features">Características</a></li>
+        <li><a class="nav__link" href="#producto">Producto</a></li>
+        <li><a class="nav__link" href="#testimonios">Opiniones</a></li>
+        <li><a class="nav__link" href="#comprar">Comprar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero__texto">
+        <h1 class="hero__titulo" aria-label="Escuchá solo lo que importa">
+          <span class="hero__palabra" aria-hidden="true">Escuchá</span>
+          <span class="hero__palabra" aria-hidden="true">solo</span>
+          <span class="hero__palabra" aria-hidden="true">lo</span>
+          <span class="hero__palabra" aria-hidden="true">que</span>
+          <span class="hero__palabra" aria-hidden="true">importa</span>
+        </h1>
+        <p class="hero__typewriter">Cancelación de ruido adaptativa.</p>
+        <a class="boton boton--cta" href="#comprar">Reservá el tuyo</a>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__circulo flotante">🎧</div>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="features-titulo">
+      <h2 class="seccion__titulo reveal fade-in" id="features-titulo">Diseñados para tu día</h2>
+      <div class="features__lista">
+        <article class="feature reveal slide-up">
+          <span class="feature__icono" aria-hidden="true">🔇</span>
+          <h3 class="feature__titulo">Silencio a demanda</h3>
+          <p>Los micrófonos analizan el entorno 200 veces por segundo y ajustan la cancelación.</p>
+        </article>
+        <article class="feature reveal slide-up">
+          <span class="feature__icono" aria-hidden="true">🔋</span>
+          <h3 class="feature__titulo">40 horas de batería</h3>
+          <p>Una semana de viajes con una sola carga, y 10 minutos de carga rápida rinden 5 horas.</p>
+        </article>
+        <article class="feature reveal slide-up">
+          <span class="feature__icono" aria-hidden="true">🌎</span>
+          <h3 class="feature__titulo">Materiales reciclados</h3>
+          <p>El 70 % del plástico proviene de botellas recuperadas del océano.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="producto" id="producto" aria-labelledby="producto-titulo">
+      <div class="producto__texto reveal slide-left">
+        <h2 class="seccion__titulo" id="producto-titulo">Livianos como una pluma</h2>
+        <p>Pesan solo 180 gramos y tienen almohadillas de espuma viscoelástica que se adaptan a tu cabeza. Los vas a olvidar puestos.</p>
+        <div class="cargando">
+          <span class="spinner" aria-hidden="true"></span>
+          <p>Sincronizando tus dispositivos…</p>
+        </div>
+      </div>
+      <figure class="producto__imagen reveal clip-reveal">
+        <img src="https://picsum.photos/seed/auriculares/800/600" alt="Persona usando auriculares en una estación de tren" width="800" height="600" loading="lazy">
+      </figure>
+    </section>
+
+    <section class="testimonios" id="testimonios" aria-labelledby="testimonios-titulo">
+      <h2 class="seccion__titulo reveal fade-in" id="testimonios-titulo">Lo que dicen quienes ya los probaron</h2>
+      <div class="carousel reveal slide-right" tabindex="0" aria-label="Testimonios, desplazable horizontalmente">
+        <figure class="testimonio">
+          <blockquote><p>Los uso todos los días en el subte y por fin puedo escuchar podcasts sin subir el volumen al máximo.</p></blockquote>
+          <figcaption>— Carla, Buenos Aires</figcaption>
+        </figure>
+        <figure class="testimonio">
+          <blockquote><p>La batería es increíble. Me olvidé de cargarlos durante un viaje de cinco días y siguieron funcionando.</p></blockquote>
+          <figcaption>— Diego, Córdoba</figcaption>
+        </figure>
+        <figure class="testimonio">
+          <blockquote><p>Trabajo en un open space y son lo único que me deja concentrarme. Muy cómodos.</p></blockquote>
+          <figcaption>— Sofía, Rosario</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cta-final" id="comprar" aria-labelledby="cta-titulo">
+      <h2 class="seccion__titulo reveal fade-in" id="cta-titulo">Preventa con 20 % de descuento</h2>
+      <p class="reveal fade-in">Primeras 500 unidades. Envío gratis a todo el país.</p>
+      <a class="boton boton--cta respirando" href="/comprar">Comprar ahora</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Pulso Audio</p>
+  </footer>
+</body>
+</html>

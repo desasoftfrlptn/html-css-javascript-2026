@@ -1,0 +1,221 @@
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes palabra-entra {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em) rotate(4deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@keyframes clip-revelar {
+  from {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes escribir {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes flotar {
+  from {
+    transform: translateY(-10px);
+  }
+  to {
+    transform: translateY(10px);
+  }
+}
+
+@keyframes respirar {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes progreso {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.reveal.visible.fade-in {
+  animation: fade-in 800ms ease-out forwards;
+}
+
+.reveal.visible.slide-up {
+  animation: slide-up 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal.visible.slide-left {
+  animation: slide-left 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal.visible.slide-right {
+  animation: slide-right 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal.visible.clip-reveal {
+  animation: clip-revelar 1200ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.feature:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.feature:nth-child(2) {
+  animation-delay: 200ms;
+}
+
+.feature:nth-child(3) {
+  animation-delay: 400ms;
+}
+
+.hero__palabra {
+  display: inline-block;
+  opacity: 0;
+  animation: palabra-entra 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero__palabra:nth-child(1) { animation-delay: 100ms; }
+.hero__palabra:nth-child(2) { animation-delay: 250ms; }
+.hero__palabra:nth-child(3) { animation-delay: 400ms; }
+.hero__palabra:nth-child(4) { animation-delay: 550ms; }
+.hero__palabra:nth-child(5) { animation-delay: 700ms; }
+
+.hero__typewriter {
+  clip-path: inset(0 100% 0 0);
+  animation: escribir 1400ms steps(32, end) 1000ms forwards;
+}
+
+.hero__typewriter::after {
+  animation: parpadeo 800ms step-end infinite;
+}
+
+.flotante {
+  animation: flotar 1500ms ease-in-out infinite alternate;
+  animation-iteration-count: infinite;
+}
+
+.respirando {
+  animation: respirar 1200ms ease-in-out infinite alternate;
+  animation-iteration-count: infinite;
+}
+
+.spinner {
+  animation: girar 900ms linear infinite;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progreso {
+    animation: progreso linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal.visible.fade-in,
+  .reveal.visible.slide-up,
+  .reveal.visible.slide-left,
+  .reveal.visible.slide-right,
+  .reveal.visible.clip-reveal {
+    animation: fade-in 300ms ease-out forwards;
+  }
+
+  .feature:nth-child(n) {
+    animation-delay: 0ms;
+  }
+
+  .hero__palabra:nth-child(n) {
+    opacity: 1;
+    animation: none;
+  }
+
+  .hero__typewriter,
+  .hero__typewriter::after {
+    clip-path: none;
+    animation: none;
+  }
+
+  .flotante,
+  .respirando,
+  .progreso {
+    animation: none;
+  }
+
+  .spinner {
+    animation-duration: 1500ms;
+  }
+}
+/* TP-CHECK: 1.7 | CARRASCO-MARTIN | prefers-reduced-motion existe porque: protege a personas con trastornos vestibulares o sensibilidad al movimiento, a quienes las animaciones bruscas o en bucle pueden provocarles mareos, náuseas o fatiga visual */

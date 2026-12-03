@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyectos | Estudio Pixel</title>
+  <meta name="description" content="Galería de proyectos de diseño web, mobile y branding de Estudio Pixel.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a href="/" class="header__logo">Estudio<span class="header__logo-acento">Pixel</span></a>
+    <nav aria-label="Navegación principal">
+      <ul class="nav">
+        <li><a class="nav__link" href="/">Inicio</a></li>
+        <li><a class="nav__link nav__link--activo" href="/proyectos" aria-current="page">Proyectos</a></li>
+        <li><a class="nav__link" href="/servicios">Servicios</a></li>
+        <li><a class="nav__link" href="/contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero__titulo">Nuestros Proyectos</h1>
+      <p class="hero__subtitulo">Una selección de los trabajos que hicimos para marcas, instituciones y emprendimientos.</p>
+    </section>
+
+    <nav class="filtros" aria-label="Filtrar proyectos">
+      <button class="filtros__boton activo" type="button" aria-pressed="true">Todos</button>
+      <button class="filtros__boton" type="button" aria-pressed="false">Web</button>
+      <button class="filtros__boton" type="button" aria-pressed="false">Mobile</button>
+      <button class="filtros__boton" type="button" aria-pressed="false">Branding</button>
+    </nav>
+
+    <section class="galeria" aria-label="Proyectos">
+      <article class="tarjeta tarjeta--destacada">
+        <img class="tarjeta__imagen" src="https://picsum.photos/seed/cafe/600/360" alt="Vista previa del proyecto E-commerce Café Andino" width="600" height="360" loading="lazy">
+        <div class="tarjeta__cuerpo">
+          <h2 class="tarjeta__titulo">E-commerce Café Andino</h2>
+          <p class="tarjeta__descripcion">Tienda online para una cafetería de especialidad con pagos integrados y seguimiento de pedidos.</p>
+          <ul class="tarjeta__tags" aria-label="Etiquetas">
+            <li class="tarjeta__tag">Web</li>
+            <li class="tarjeta__tag">E-commerce</li>
+          </ul>
+          <a class="tarjeta__enlace" href="/proyectos/cafe">Ver más<span class="visualmente-oculto"> sobre E-commerce Café Andino</span></a>
+        </div>
+      </article>
+      <article class="tarjeta">
+        <img class="tarjeta__imagen" src="https://picsum.photos/seed/turnos/600/360" alt="Vista previa del proyecto App Turnos Salud" width="600" height="360" loading="lazy">
+        <div class="tarjeta__cuerpo">
+          <h2 class="tarjeta__titulo">App Turnos Salud</h2>
+          <p class="tarjeta__descripcion">Aplicación móvil para reservar turnos médicos con recordatorios y historial de consultas.</p>
+          <ul class="tarjeta__tags" aria-label="Etiquetas">
+            <li class="tarjeta__tag">Mobile</li>
+            <li class="tarjeta__tag">Salud</li>
+          </ul>
+          <a class="tarjeta__enlace" href="/proyectos/turnos">Ver más<span class="visualmente-oculto"> sobre App Turnos Salud</span></a>
+        </div>
+      </article>
+      <article class="tarjeta">
+        <img class="tarjeta__imagen" src="https://picsum.photos/seed/rioverde/600/360" alt="Vista previa del proyecto Identidad Río Verde" width="600" height="360" loading="lazy">
+        <div class="tarjeta__cuerpo">
+          <h2 class="tarjeta__titulo">Identidad Río Verde</h2>
+          <p class="tarjeta__descripcion">Rediseño completo de marca para una cooperativa agrícola: logo, paleta y manual de uso.</p>
+          <ul class="tarjeta__tags" aria-label="Etiquetas">
+            <li class="tarjeta__tag">Branding</li>
+            <li class="tarjeta__tag">Identidad</li>
+          </ul>
+          <a class="tarjeta__enlace" href="/proyectos/rioverde">Ver más<span class="visualmente-oculto"> sobre Identidad Río Verde</span></a>
+        </div>
+      </article>
+      <article class="tarjeta">
+        <img class="tarjeta__imagen" src="https://picsum.photos/seed/portal/600/360" alt="Vista previa del proyecto Portal Municipal" width="600" height="360" loading="lazy">
+        <div class="tarjeta__cuerpo">
+          <h2 class="tarjeta__titulo">Portal Municipal</h2>
+          <p class="tarjeta__descripcion">Sitio institucional accesible con trámites en línea y buscador de servicios.</p>
+          <ul class="tarjeta__tags" aria-label="Etiquetas">
+            <li class="tarjeta__tag">Web</li>
+            <li class="tarjeta__tag">Accesibilidad</li>
+          </ul>
+          <a class="tarjeta__enlace" href="/proyectos/portal">Ver más<span class="visualmente-oculto"> sobre Portal Municipal</span></a>
+        </div>
+      </article>
+      <article class="tarjeta">
+        <img class="tarjeta__imagen" src="https://picsum.photos/seed/fit/600/360" alt="Vista previa del proyecto Fit Tracker" width="600" height="360" loading="lazy">
+        <div class="tarjeta__cuerpo">
+          <h2 class="tarjeta__titulo">Fit Tracker</h2>
+          <p class="tarjeta__descripcion">App para registrar entrenamientos, con gráficos de progreso y modo offline.</p>
+          <ul class="tarjeta__tags" aria-label="Etiquetas">
+            <li class="tarjeta__tag">Mobile</li>
+            <li class="tarjeta__tag">Deporte</li>
+          </ul>
+          <a class="tarjeta__enlace" href="/proyectos/fit">Ver más<span class="visualmente-oculto"> sobre Fit Tracker</span></a>
+        </div>
+      </article>
+      <article class="tarjeta">
+        <img class="tarjeta__imagen" src="https://picsum.photos/seed/festival/600/360" alt="Vista previa del proyecto Festival Sonoro" width="600" height="360" loading="lazy">
+        <div class="tarjeta__cuerpo">
+          <h2 class="tarjeta__titulo">Festival Sonoro</h2>
+          <p class="tarjeta__descripcion">Identidad visual y piezas gráficas para un festival de música independiente.</p>
+          <ul class="tarjeta__tags" aria-label="Etiquetas">
+            <li class="tarjeta__tag">Branding</li>
+            <li class="tarjeta__tag">Eventos</li>
+          </ul>
+          <a class="tarjeta__enlace" href="/proyectos/festival">Ver más<span class="visualmente-oculto"> sobre Festival Sonoro</span></a>
+        </div>
+      </article>
+      <article class="tarjeta">
+        <img class="tarjeta__imagen" src="https://picsum.photos/seed/logistica/600/360" alt="Vista previa del proyecto Dashboard Logística" width="600" height="360" loading="lazy">
+        <div class="tarjeta__cuerpo">
+          <h2 class="tarjeta__titulo">Dashboard Logística</h2>
+          <p class="tarjeta__descripcion">Panel web para seguir envíos en tiempo real y generar reportes semanales.</p>
+          <ul class="tarjeta__tags" aria-label="Etiquetas">
+            <li class="tarjeta__tag">Web</li>
+            <li class="tarjeta__tag">Datos</li>
+          </ul>
+          <a class="tarjeta__enlace" href="/proyectos/logistica">Ver más<span class="visualmente-oculto"> sobre Dashboard Logística</span></a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Estudio Pixel</p>
+    <ul class="footer__links">
+      <li><a href="/privacidad">Privacidad</a></li>
+      <li><a href="/terminos">Términos</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

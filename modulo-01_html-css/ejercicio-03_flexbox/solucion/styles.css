@@ -1,0 +1,319 @@
+/* TP-CHECK: 1.3 | CARRASCO-MARTIN | flex-wrap hace: permite que los elementos salten a una nueva línea cuando superan el ancho del contenedor; sin él se apretarían en una sola fila o desbordarían la pantalla */
+:root {
+  --color-primario: #6d28d9;
+  --color-primario-claro: #ede9fe;
+  --color-fondo: #f5f5f4;
+  --color-superficie: #ffffff;
+  --color-texto: #1c1917;
+  --color-texto-suave: #57534e;
+  --color-borde: #d6d3d1;
+  --sombra: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --sombra-hover: 0 14px 28px rgba(0, 0, 0, 0.16);
+  --radio: 12px;
+  --gap: 1.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+a {
+  color: var(--color-primario);
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+@supports (animation-timeline: scroll()) {
+  .header {
+    animation: header-compacto linear both;
+    animation-timeline: scroll();
+    animation-range: 0 150px;
+  }
+}
+
+@keyframes header-compacto {
+  to {
+    padding-block: 0.5rem;
+    box-shadow: var(--sombra-hover);
+  }
+}
+
+.header__logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.header__logo-acento {
+  color: var(--color-primario);
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  font-weight: 500;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.nav__link:hover,
+.nav__link--activo {
+  color: var(--color-primario);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 1rem 2rem;
+  text-align: center;
+}
+
+.hero__titulo {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+.hero__subtitulo {
+  max-width: 50ch;
+  color: var(--color-texto-suave);
+}
+
+.filtros {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0 1rem 2rem;
+}
+
+.filtros__boton {
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  color: var(--color-primario);
+  background-color: var(--color-superficie);
+  border: 2px solid var(--color-primario);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.filtros__boton:hover {
+  background-color: var(--color-primario-claro);
+}
+
+.filtros__boton:focus-visible {
+  outline: 3px solid var(--color-texto);
+  outline-offset: 2px;
+}
+
+.filtros__boton.activo {
+  color: var(--color-superficie);
+  background-color: var(--color-primario);
+}
+
+.galeria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 calc((100% - 2 * var(--gap)) / 3);
+  overflow: hidden;
+  background-color: var(--color-superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: entrada 0.6s ease-out both;
+}
+
+.tarjeta:nth-child(2) { animation-delay: 0.1s; }
+.tarjeta:nth-child(3) { animation-delay: 0.2s; }
+.tarjeta:nth-child(4) { animation-delay: 0.3s; }
+.tarjeta:nth-child(5) { animation-delay: 0.4s; }
+.tarjeta:nth-child(6) { animation-delay: 0.5s; }
+.tarjeta:nth-child(7) { animation-delay: 0.6s; }
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-hover);
+}
+
+.tarjeta--destacada {
+  flex-basis: 100%;
+  flex-direction: row;
+}
+
+.tarjeta--destacada .tarjeta__imagen {
+  flex: 0 0 55%;
+  height: auto;
+}
+
+.tarjeta__imagen {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.tarjeta__cuerpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem;
+}
+
+.tarjeta__titulo {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.tarjeta__descripcion {
+  margin: 0 0 1rem;
+  color: var(--color-texto-suave);
+}
+
+.tarjeta__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta__tag {
+  padding: 0.2rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primario);
+  background-color: var(--color-primario-claro);
+  border-radius: 999px;
+}
+
+.tarjeta__enlace {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  color: var(--color-superficie);
+  background-color: var(--color-primario);
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.tarjeta__enlace:hover {
+  background-color: var(--color-texto);
+}
+
+.tarjeta__enlace:focus-visible {
+  outline: 3px solid var(--color-texto);
+  outline-offset: 2px;
+}
+
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  color: var(--color-texto-suave);
+  background-color: var(--color-superficie);
+  border-top: 1px solid var(--color-borde);
+}
+
+.footer__links {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 900px) {
+  .tarjeta {
+    flex-basis: calc((100% - var(--gap)) / 2);
+  }
+
+  .tarjeta--destacada {
+    flex-basis: 100%;
+    flex-direction: column;
+  }
+
+  .tarjeta--destacada .tarjeta__imagen {
+    flex: none;
+    height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .tarjeta {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta {
+    animation: none;
+    transition: none;
+  }
+}

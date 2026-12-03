@@ -1,0 +1,359 @@
+/* TP-CHECK: 1.4 | CARRASCO-MARTIN | grid-template-areas hace: permite diseñar visualmente el esquema de la página usando nombres descriptivos en una matriz de texto, asignando luego cada elemento a su zona mediante grid-area */
+:root {
+  --color-primario: #b91c1c;
+  --color-primario-claro: #fee2e2;
+  --color-fondo: #faf7f2;
+  --color-superficie: #ffffff;
+  --color-texto: #1f1f1f;
+  --color-texto-suave: #555555;
+  --color-borde: #e5e0d8;
+  --gap: 2rem;
+  --radio: 10px;
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --fuente-titulos: Georgia, "Times New Roman", serif;
+  --fuente-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-primario);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  line-height: 1.2;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pagina {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-areas:
+    "header       header"
+    "main-content sidebar"
+    "main-content sidebar"
+    "quote        quote"
+    "cards        cards"
+    "footer       footer";
+  gap: var(--gap);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.contenido {
+  display: contents;
+}
+
+.header {
+  grid-area: header;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background-color: var(--color-superficie);
+  border-bottom: 3px solid var(--color-primario);
+  box-shadow: var(--sombra);
+}
+
+.header__logo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  font-weight: 600;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.nav__link:hover,
+.nav__link[aria-current="page"] {
+  color: var(--color-primario);
+}
+
+.principal {
+  grid-area: main-content;
+  padding: 1.5rem;
+  background-color: var(--color-superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.principal__imagen {
+  width: 100%;
+  border-radius: var(--radio);
+}
+
+.principal__meta {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+.principal__titulo {
+  margin: 0.5rem 0 1rem;
+  font-size: 2.25rem;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  display: grid;
+  align-content: start;
+  gap: var(--gap);
+}
+
+.sidebar__bloque {
+  padding: 1.25rem;
+  background-color: var(--color-superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.sidebar__titulo {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.sidebar__lista {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.sidebar__lista li + li {
+  margin-top: 0.5rem;
+}
+
+.newsletter__label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.newsletter__fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.newsletter__input {
+  flex: 1 1 160px;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  border: 2px solid var(--color-borde);
+  border-radius: 6px;
+}
+
+.newsletter__input:focus {
+  outline: 3px solid var(--color-primario);
+  outline-offset: 1px;
+}
+
+.boton {
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-superficie);
+  background-color: var(--color-primario);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background-color: var(--color-texto);
+}
+
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.redes__link {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  background-color: var(--color-primario-claro);
+  border-radius: 999px;
+}
+
+.cita {
+  grid-area: quote;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  color: var(--color-superficie);
+  background-color: var(--color-primario);
+  border-radius: var(--radio);
+}
+
+.cita__texto {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.75rem;
+  font-style: italic;
+}
+
+.cita__texto p {
+  margin: 0;
+}
+
+.cita__texto p::before {
+  content: "“";
+}
+
+.cita__texto p::after {
+  content: "”";
+}
+
+.cita__autor {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.tarjetas {
+  grid-area: cards;
+}
+
+.tarjetas__titulo {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+}
+
+.grid-contenedor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-auto-flow: dense;
+  gap: var(--gap);
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.tarjeta--destacada {
+  grid-column: span 2;
+}
+
+.tarjeta__imagen {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.tarjeta__cuerpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.tarjeta__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+.tarjeta__categoria {
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primario);
+  text-transform: uppercase;
+  background-color: var(--color-primario-claro);
+  border-radius: 4px;
+}
+
+.tarjeta__titulo {
+  margin: 0.6rem 0 0.4rem;
+  font-size: 1.2rem;
+}
+
+.tarjeta__extracto {
+  margin: 0 0 1rem;
+  color: var(--color-texto-suave);
+}
+
+.tarjeta__enlace {
+  margin-top: auto;
+  font-weight: 700;
+}
+
+.footer {
+  grid-area: footer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-texto-suave);
+  border-top: 1px solid var(--color-borde);
+}
+
+.footer__links {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
